@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hadjara A. Salem | Portfolio</title>
+    <meta name="description" content="Passionate about building modern digital experiences, managing impactful projects, and creating user-centered solutions.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- React & ReactDOM (Development) -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    
+    <!-- Babel (for JSX compilation in the browser) -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Framer Motion -->
+    <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Roboto', 'sans-serif'],
+                        heading: ['Montserrat', 'Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        'soft-white': '#F2F2F0',
+                        'warm-gray': '#E6E6E3',
+                        'muted-white': '#D9D9D6',
+                        'fog-gray': '#CFCFCD',
+                        'charcoal': '#2B2B2B',
+                        'muted-black': '#1C1C1C',
+                        'ash-shadow': '#AFAFAF',
+                        white: '#ffffff',
+                        black: '#000000',
+                        transparent: 'transparent'
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 3s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 10px rgba(255,255,255,0.1)' },
+                            '100%': { boxShadow: '0 0 25px rgba(255,255,255,0.3)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Tailwind Custom Classes -->
+    <style type="text/tailwindcss">
+        @layer components {
+            .glass {
+                @apply bg-white/35 dark:bg-white/5 backdrop-blur-md border border-muted-white dark:border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.03)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.5)] transition-all duration-500;
+            }
+            
+            .glass-card {
+                @apply glass rounded-2xl p-6 md:p-8 hover:border-fog-gray dark:hover:border-white/20 hover:bg-white/50 dark:hover:bg-white/10 hover:shadow-[0_8px_40px_rgba(0,0,0,0.06)] dark:hover:shadow-[0_8px_40px_rgba(255,255,255,0.05)];
+            }
+            
+            .glass-nav {
+                @apply fixed top-0 left-0 right-0 z-50 bg-soft-white/70 dark:bg-black/50 backdrop-blur-lg border-b border-muted-white dark:border-white/10 transition-all duration-500;
+            }
+            
+            .glass-input {
+                @apply w-full bg-white/20 dark:bg-white/5 backdrop-blur-md border border-white/30 dark:border-white/10 rounded-2xl px-6 py-4 text-muted-black dark:text-white placeholder-ash-shadow dark:placeholder-gray-500 focus:outline-none focus:border-charcoal/30 dark:focus:border-white/40 focus:bg-white/40 dark:focus:bg-white/10 focus:shadow-[0_0_20px_rgba(0,0,0,0.05)] dark:focus:shadow-[0_0_20px_rgba(255,255,255,0.1)] transition-all duration-300;
+            }
+            
+            .glass-button {
+                @apply relative overflow-hidden bg-white/40 dark:bg-white/10 backdrop-blur-md border border-muted-white dark:border-white/20 text-muted-black dark:text-white font-medium rounded-full px-6 py-3 transition-all duration-300 hover:bg-white/60 dark:hover:bg-white/20 hover:border-fog-gray dark:hover:border-white/40 hover:shadow-[0_0_20px_rgba(0,0,0,0.05)] dark:hover:shadow-[0_0_20px_rgba(255,255,255,0.1)];
+            }
+            
+            .glass-button-primary {
+                @apply relative overflow-hidden bg-charcoal dark:bg-white text-white dark:text-black font-semibold rounded-full px-8 py-3 transition-all duration-300 hover:bg-muted-black dark:hover:bg-gray-200 hover:shadow-[0_0_25px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_0_25px_rgba(255,255,255,0.3)];
+            }
+
+            .social-icon {
+                @apply w-14 h-14 rounded-full bg-white/30 dark:bg-white/5 border border-white/40 dark:border-white/10 flex items-center justify-center text-muted-black dark:text-white transition-all duration-500 hover:bg-white/80 dark:hover:bg-white/15 hover:border-white dark:hover:border-white/30 hover:scale-110 hover:-translate-y-1 hover:shadow-[0_10px_20px_rgba(0,0,0,0.05)] dark:hover:shadow-[0_0_25px_rgba(255,255,255,0.15)];
+            }
+            
+            .glass-badge {
+                @apply inline-flex items-center px-3 py-1 rounded-full bg-white/40 dark:bg-white/5 border border-muted-white dark:border-white/10 text-xs md:text-sm text-charcoal dark:text-gray-300 backdrop-blur-sm transition-all duration-300 hover:bg-white/60 dark:hover:bg-white/10 hover:border-fog-gray dark:hover:border-white/20 hover:text-muted-black dark:hover:text-white;
+            }
+        }
+    </style>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-soft-white dark:bg-black text-muted-black dark:text-white font-sans antialiased overflow-x-hidden transition-colors duration-500 selection:bg-muted-black dark:selection:bg-white selection:text-white dark:selection:text-black">
+    <!-- Ambient Background -->
+    <div class="fixed inset-0 z-[-1] pointer-events-none transition-colors duration-500">
+        <div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-white/60 dark:bg-white/5 blur-[120px] mix-blend-normal dark:mix-blend-screen animate-float transition-colors duration-500" style="animation-duration: 15s;"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] rounded-full bg-warm-gray/60 dark:bg-white/5 blur-[150px] mix-blend-normal dark:mix-blend-screen animate-float transition-colors duration-500" style="animation-duration: 20s; animation-delay: -5s;"></div>
+    </div>
+
+    <!-- React Root -->
+    <div id="root"></div>
+
+    <!-- React Application Code -->
+    <script type="text/babel" src="app.jsx"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base Reset & Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #F2F2F0;
+}
+::-webkit-scrollbar-thumb {
+    background: #D9D9D6;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #AFAFAF;
+}
+
+html.dark ::-webkit-scrollbar-track {
+    background: #0a0a0a;
+}
+html.dark ::-webkit-scrollbar-thumb {
+    background: #333333;
+}
+html.dark ::-webkit-scrollbar-thumb:hover {
+    background: #555555;
+}
+
+body {
+    background-color: #F2F2F0;
+    color: #1C1C1C;
+}
+
+html.dark body {
+    background-color: #0a0a0a;
+    color: #ffffff;
+}
+
+
+/* Smooth Image Hover Effect */
+.image-hover-zoom {
+    overflow: hidden;
+}
+.image-hover-zoom img {
+    transition: transform 0.7s ease;
+}
+.image-hover-zoom:hover img {
+    transform: scale(1.05);
+}
+
+/* Typewriter Cursor */
+.typewriter-cursor {
+    display: inline-block;
+    width: 3px;
+    background-color: #1C1C1C;
+    margin-left: 4px;
+    animation: blink 1s step-end infinite;
+}
+
+html.dark .typewriter-cursor {
+    background-color: white;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
