@@ -32,7 +32,7 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
                 <a href="#hero" className="text-2xl font-heading font-bold text-muted-black dark:text-white tracking-wider flex items-center transition-colors">
                     ASTRA<span className="text-fog-gray dark:text-white/50">.</span>
                 </a>
-                
+
                 {/* Desktop Nav */}
                 <div className="hidden md:flex space-x-8 items-center">
                     {navLinks.map((link) => (
@@ -60,16 +60,16 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
             {/* Mobile Menu */}
             <AnimatePresence>
                 {mobileMenuOpen && (
-                    <motion.div 
+                    <motion.div
                         initial={{ opacity: 0, y: -20 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -20 }}
                         className="absolute top-full left-0 right-0 bg-soft-white/95 dark:bg-black/95 backdrop-blur-xl border-b border-muted-white dark:border-white/10 md:hidden flex flex-col items-center py-8 space-y-6"
                     >
                         {navLinks.map((link) => (
-                            <a 
-                                key={link.name} 
-                                href={link.href} 
+                            <a
+                                key={link.name}
+                                href={link.href}
                                 onClick={() => setMobileMenuOpen(false)}
                                 className="text-lg font-medium text-charcoal dark:text-gray-300 hover:text-muted-black dark:hover:text-white transition-colors duration-300"
                             >
@@ -91,11 +91,11 @@ const HeroSection = () => {
     const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
     const [currentText, setCurrentText] = useState("");
     const [isDeleting, setIsDeleting] = useState(false);
-    
+
     useEffect(() => {
         const typeSpeed = isDeleting ? 50 : 100;
         const currentFullRole = roles[currentRoleIndex];
-        
+
         const timeout = setTimeout(() => {
             if (!isDeleting && currentText === currentFullRole) {
                 setTimeout(() => setIsDeleting(true), 1500);
@@ -106,7 +106,7 @@ const HeroSection = () => {
                 setCurrentText(currentFullRole.substring(0, currentText.length + (isDeleting ? -1 : 1)));
             }
         }, typeSpeed);
-        
+
         return () => clearTimeout(timeout);
     }, [currentText, isDeleting, currentRoleIndex, roles]);
 
@@ -121,11 +121,11 @@ const HeroSection = () => {
                 >
                     {/* Profile Image */}
                     <div className="mb-8 relative w-44 h-44 md:w-56 md:h-56 rounded-full overflow-hidden border-[5px] border-muted-white dark:border-white/15 shadow-[0_0_35px_rgba(0,0,0,0.08)] dark:shadow-[0_0_40px_rgba(255,255,255,0.08)]">
-                        <img 
-                            src="images/prof_image.jpg" 
-                            alt="Profile" 
-                            className="w-full h-full object-cover" 
-                            onError={(e) => { e.target.onerror = null; e.target.src = "https://via.placeholder.com/150?text=Astra"; }} 
+                        <img
+                            src="images/prof-img.jpg"
+                            alt="Profile"
+                            className="w-full h-full object-cover"
+                            onError={(e) => { e.target.onerror = null; e.target.src = "https://via.placeholder.com/150?text=Astra"; }}
                         />
                     </div>
 
@@ -139,11 +139,11 @@ const HeroSection = () => {
                             <span className="typewriter-cursor"></span>
                         </span>
                     </div>
-                    
+
                     <p className="text-charcoal dark:text-gray-400 max-w-2xl mx-auto mb-12 text-lg leading-relaxed transition-colors">
                         Passionate about building modern digital experiences, managing impactful projects, and creating user-centered solutions.
                     </p>
-                    
+
                     <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-4 w-full">
                         <a href="#projects" className="glass-button-primary flex items-center gap-2 w-full sm:w-auto justify-center">
                             Explore Projects <i className="ph ph-arrow-right font-bold"></i>
@@ -160,17 +160,17 @@ const HeroSection = () => {
                     </div>
                 </motion.div>
             </div>
-            
+
             {/* Scroll Indicator */}
-            <motion.div 
+            <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 1.5, duration: 1 }}
                 className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center text-ash-shadow dark:text-gray-500 hover:text-muted-black dark:hover:text-white transition-colors"
             >
                 <span className="text-xs uppercase tracking-widest mb-2 font-medium">Scroll</span>
-                <motion.div 
-                    animate={{ y: [0, 10, 0] }} 
+                <motion.div
+                    animate={{ y: [0, 10, 0] }}
                     transition={{ repeat: Infinity, duration: 2 }}
                 >
                     <i className="ph ph-arrow-down text-xl"></i>
@@ -187,7 +187,7 @@ const AboutSection = () => {
     return (
         <section id="about" className="py-24 relative z-10">
             <div className="container mx-auto px-6 max-w-5xl">
-                <motion.div 
+                <motion.div
                     initial={{ opacity: 0, y: 40 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-100px" }}
@@ -197,13 +197,13 @@ const AboutSection = () => {
                         <h2 className="text-4xl font-heading font-bold text-muted-black dark:text-white transition-colors">About Me</h2>
                         <div className="h-[1px] bg-muted-white dark:bg-white/10 flex-grow transition-colors"></div>
                     </div>
-                    
+
                     <div className="glass-card mb-12 relative overflow-hidden group">
                         <div className="absolute top-0 right-0 w-64 h-64 bg-white/40 dark:bg-white/5 rounded-full blur-3xl -mr-20 -mt-20 group-hover:bg-white/60 dark:group-hover:bg-white/10 transition-colors duration-700"></div>
                         <i className="ph ph-user-circle text-4xl text-ash-shadow dark:text-gray-500 mb-6 inline-block transition-colors"></i>
                         <p className="text-charcoal dark:text-gray-300 text-lg leading-relaxed relative z-10 space-y-4 transition-colors">
                             <span>You can call me Astra, and I am a graduate of Saint Columban College (2025–2026). I am passionate about creativity, technology, and continuous learning. I enjoy building ideas into meaningful projects, especially in web development and design.</span>
-                            <br/><br/>
+                            <br /><br />
                             <span>I’m always eager to grow my skills, explore new technologies, and improve myself both personally and professionally. My goal is to create work that is not only functional but also visually engaging and impactful.</span>
                         </p>
                     </div>
@@ -222,7 +222,7 @@ const AboutSection = () => {
                             title: "Leadership",
                             desc: "Effective team coordination, active communication, and structured project planning."
                         }].map((item, i) => (
-                            <motion.div 
+                            <motion.div
                                 key={i}
                                 initial={{ opacity: 0, y: 20 }}
                                 whileInView={{ opacity: 1, y: 0 }}
@@ -252,7 +252,7 @@ const SkillsSection = () => {
     return (
         <section id="skills" className="py-24 relative z-10">
             <div className="container mx-auto px-6 max-w-5xl">
-                <motion.div 
+                <motion.div
                     initial={{ opacity: 0, y: 40 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-100px" }}
@@ -263,7 +263,7 @@ const SkillsSection = () => {
                         <h2 className="text-4xl font-heading font-bold text-muted-black dark:text-white transition-colors">Skills & Expertise</h2>
                         <div className="h-[1px] bg-muted-white dark:bg-white/10 w-12 transition-colors"></div>
                     </div>
-                    
+
                     <div className="grid md:grid-cols-2 gap-8">
                         <div className="glass-card">
                             <div className="flex items-center gap-3 mb-8">
@@ -317,7 +317,7 @@ const ExperienceSection = () => {
     return (
         <section id="experience" className="py-24 relative z-10">
             <div className="container mx-auto px-6 max-w-4xl">
-                <motion.div 
+                <motion.div
                     initial={{ opacity: 0, y: 40 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-100px" }}
@@ -336,8 +336,8 @@ const ExperienceSection = () => {
                                     <div className="w-4 h-4 bg-muted-black dark:bg-white rounded-full shadow-[0_0_15px_rgba(0,0,0,0.1)] dark:shadow-[0_0_15px_rgba(255,255,255,0.8)] z-10 transition-colors"></div>
                                     <div className="hidden md:block absolute top-0 bottom-[-3rem] left-1/2 w-[1px] bg-muted-white dark:bg-white/20 -translate-x-1/2 transition-colors"></div>
                                 </div>
-                                
-                                <motion.div 
+
+                                <motion.div
                                     className="md:col-span-4 glass-card group transition-colors"
                                     initial={{ opacity: 0, x: -20 }}
                                     whileInView={{ opacity: 1, x: 0 }}
@@ -407,7 +407,7 @@ const ProjectsSection = () => {
     return (
         <section id="projects" className="py-24 relative z-10">
             <div className="container mx-auto px-6 max-w-6xl">
-                <motion.div 
+                <motion.div
                     initial={{ opacity: 0, y: 40 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-100px" }}
@@ -421,7 +421,7 @@ const ProjectsSection = () => {
 
                     <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8 max-w-4xl mx-auto">
                         {projects.map((proj, i) => (
-                            <motion.div 
+                            <motion.div
                                 key={i}
                                 className="glass-card group flex flex-col h-full"
                                 initial={{ opacity: 0, y: 30 }}
@@ -446,7 +446,7 @@ const ProjectsSection = () => {
                                 </div>
                                 <h3 className="text-2xl font-bold font-heading mb-3 text-muted-black dark:text-white group-hover:text-muted-black dark:group-hover:text-white transition-colors">{proj.title}</h3>
                                 <p className="text-charcoal dark:text-gray-400 mb-6 flex-grow text-sm leading-relaxed transition-colors">{proj.desc}</p>
-                                
+
                                 <div>
                                     <p className="text-xs text-ash-shadow dark:text-gray-500 mb-3 font-semibold uppercase tracking-wider transition-colors">Role: {proj.role}</p>
                                     <div className="flex flex-wrap gap-2 mt-auto">
@@ -480,7 +480,7 @@ const AchievementsSection = () => {
     return (
         <section id="achievements" className="py-24 relative z-10">
             <div className="container mx-auto px-6 max-w-5xl">
-                <motion.div 
+                <motion.div
                     initial={{ opacity: 0, y: 40 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-100px" }}
@@ -493,7 +493,7 @@ const AchievementsSection = () => {
 
                     <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
                         {certificates.map((cert, i) => (
-                            <motion.div 
+                            <motion.div
                                 key={i}
                                 className="glass-card hover:border-fog-gray dark:hover:border-white/40 group relative overflow-hidden transition-colors"
                                 initial={{ opacity: 0, scale: 0.9 }}
@@ -536,9 +536,9 @@ const ContactSection = () => {
     return (
         <section id="contact" className="py-32 relative z-10">
             <div className="container mx-auto px-6 max-w-6xl">
-                
+
                 {/* Outer Glass Card */}
-                <motion.div 
+                <motion.div
                     initial={{ opacity: 0, y: 40 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-100px" }}
@@ -548,12 +548,12 @@ const ContactSection = () => {
                     {/* Cinematic Background Glows */}
                     <div className="absolute -top-[20%] -left-[10%] w-[50%] h-[50%] bg-white/60 dark:bg-white/10 blur-[120px] rounded-full pointer-events-none transition-colors duration-700"></div>
                     <div className="absolute -bottom-[20%] -right-[10%] w-[50%] h-[50%] bg-warm-gray/60 dark:bg-white/5 blur-[120px] rounded-full pointer-events-none transition-colors duration-700"></div>
-                    
+
                     {/* Grid Layout */}
                     <div className="grid md:grid-cols-[1.1fr_1fr] gap-16 lg:gap-24 relative z-10 items-center">
-                        
+
                         {/* Left Side: Typography & Socials */}
-                        <motion.div 
+                        <motion.div
                             variants={containerVariants}
                             initial="hidden"
                             whileInView="visible"
@@ -564,12 +564,12 @@ const ContactSection = () => {
                                 Contact
                             </motion.p>
                             <motion.h2 variants={itemVariants} className="text-5xl md:text-6xl lg:text-7xl font-heading font-black tracking-tighter mb-6 text-muted-black dark:text-white leading-[1.1] transition-colors">
-                                Let's Work<br/>Together.
+                                Let's Work<br />Together.
                             </motion.h2>
                             <motion.p variants={itemVariants} className="text-charcoal dark:text-gray-400 mb-12 text-lg font-light leading-loose max-w-md mx-auto md:mx-0 transition-colors">
                                 Feel free to reach out for collaborations, project inquiries, or just to say hello. I'm always open to discussing new opportunities and bringing ideas to life.
                             </motion.p>
-                            
+
                             <motion.div variants={itemVariants} className="flex gap-4 justify-center md:justify-start flex-wrap">
                                 {[
                                     { icon: "linkedin-logo", url: "https://www.linkedin.com/in/hadjara-salem-b3533a350" },
@@ -578,11 +578,11 @@ const ContactSection = () => {
                                 ].map((social, i) => {
                                     const isMail = social.url.startsWith("mailto:");
                                     return (
-                                        <a 
-                                            key={i} 
-                                            href={social.url} 
-                                            target={isMail ? undefined : "_blank"} 
-                                            rel={isMail ? undefined : "noopener noreferrer"} 
+                                        <a
+                                            key={i}
+                                            href={social.url}
+                                            target={isMail ? undefined : "_blank"}
+                                            rel={isMail ? undefined : "noopener noreferrer"}
                                             className="social-icon group"
                                         >
                                             <div className="absolute inset-0 bg-white/0 group-hover:bg-white/20 transition-colors duration-300"></div>
@@ -604,7 +604,7 @@ const ContactSection = () => {
                                 {/* Web3Forms Configuration */}
                                 <input type="hidden" name="access_key" value="c0ecac52-6e59-4396-a45f-65f5d2234e8e" />
                                 <input type="checkbox" name="botcheck" className="hidden" style={{ display: 'none' }} />
-                                
+
                                 <div>
                                     <input type="text" name="name" placeholder="Name" required className="glass-input" />
                                 </div>
@@ -709,13 +709,13 @@ const Chatbot = () => {
         if (text.includes('ojt') || text.includes('experience') || text.includes('intern') || text.includes('train')) {
             return "Astra's OJT / internship experience includes:\n\n• Real-world system development exposure\n• Documentation and system workflow analysis\n• Active team collaboration in fast-paced development environments\n• Practical application of complex IT concepts";
         }
-        
+
         return "I'm sorry, I'm not sure how to answer that. Let's keep it related to Astra's portfolio!\n\nYou can ask me about:\n• Astra's skills & expertise\n• Featured projects (NCIP IX, D'Marsian, FoodTrack, etc.)\n• Academic achievements\n• OJT & experience";
     };
 
     const parseMessageText = (text) => {
         if (!text) return "";
-        
+
         const parts = [];
         let lastIndex = 0;
         const linkRegex = /\[([^\]]+)\]\(([^)]+)\)/g;
@@ -726,11 +726,11 @@ const Chatbot = () => {
                 parts.push(text.substring(lastIndex, match.index));
             }
             parts.push(
-                <a 
-                    key={match.index} 
-                    href={match[2]} 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
+                <a
+                    key={match.index}
+                    href={match[2]}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="text-charcoal dark:text-white underline font-bold hover:opacity-75 transition-opacity"
                 >
                     {match[1]}
@@ -776,7 +776,7 @@ const Chatbot = () => {
             {/* Chat Window */}
             <AnimatePresence>
                 {isOpen && (
-                    <motion.div 
+                    <motion.div
                         initial={{ opacity: 0, y: 20, scale: 0.95 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 20, scale: 0.95 }}
@@ -803,11 +803,10 @@ const Chatbot = () => {
                         <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-soft-white/50 dark:bg-black/20">
                             {messages.map((msg, idx) => (
                                 <div key={idx} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                                    <div className={`max-w-[80%] rounded-2xl px-4 py-2.5 text-sm whitespace-pre-line ${
-                                        msg.role === 'user' 
-                                        ? 'bg-charcoal text-white dark:bg-white dark:text-black rounded-br-sm shadow-md' 
-                                        : 'bg-white dark:bg-[#1a1a1a] text-muted-black dark:text-gray-200 rounded-bl-sm border border-muted-white dark:border-white/10 shadow-sm'
-                                    }`}>
+                                    <div className={`max-w-[80%] rounded-2xl px-4 py-2.5 text-sm whitespace-pre-line ${msg.role === 'user'
+                                            ? 'bg-charcoal text-white dark:bg-white dark:text-black rounded-br-sm shadow-md'
+                                            : 'bg-white dark:bg-[#1a1a1a] text-muted-black dark:text-gray-200 rounded-bl-sm border border-muted-white dark:border-white/10 shadow-sm'
+                                        }`}>
                                         {parseMessageText(msg.text)}
                                     </div>
                                 </div>
@@ -818,11 +817,11 @@ const Chatbot = () => {
                         {/* Input Area */}
                         <div className="p-3 bg-white/40 dark:bg-black/40 backdrop-blur-md border-t border-muted-white dark:border-white/10">
                             <form onSubmit={handleSend} className="flex gap-2">
-                                <input 
-                                    type="text" 
+                                <input
+                                    type="text"
                                     value={input}
                                     onChange={(e) => setInput(e.target.value)}
-                                    placeholder="Ask about my skills..." 
+                                    placeholder="Ask about my skills..."
                                     className="flex-1 bg-white/60 dark:bg-white/5 border border-muted-white dark:border-white/10 rounded-full px-4 py-2 text-sm focus:outline-none focus:border-charcoal dark:focus:border-white/30 transition-colors"
                                 />
                                 <button type="submit" disabled={!input.trim()} className="w-10 h-10 rounded-full bg-charcoal dark:bg-white text-white dark:text-black flex items-center justify-center disabled:opacity-50 transition-opacity">
@@ -835,13 +834,12 @@ const Chatbot = () => {
             </AnimatePresence>
 
             {/* Toggle Button */}
-            <button 
+            <button
                 onClick={() => setIsOpen(!isOpen)}
-                className={`w-14 h-14 rounded-full shadow-2xl flex items-center justify-center text-2xl transition-all duration-300 hover:scale-110 ${
-                    isOpen 
-                    ? 'bg-muted-white dark:bg-white/20 text-charcoal dark:text-white' 
-                    : 'bg-charcoal dark:bg-white text-white dark:text-black hover:shadow-[0_0_20px_rgba(43,43,43,0.3)] dark:hover:shadow-[0_0_20px_rgba(255,255,255,0.4)]'
-                }`}
+                className={`w-14 h-14 rounded-full shadow-2xl flex items-center justify-center text-2xl transition-all duration-300 hover:scale-110 ${isOpen
+                        ? 'bg-muted-white dark:bg-white/20 text-charcoal dark:text-white'
+                        : 'bg-charcoal dark:bg-white text-white dark:text-black hover:shadow-[0_0_20px_rgba(43,43,43,0.3)] dark:hover:shadow-[0_0_20px_rgba(255,255,255,0.4)]'
+                    }`}
             >
                 <i className={`ph ${isOpen ? 'ph-x' : 'ph-chat-teardrop-dots'}`}></i>
             </button>
